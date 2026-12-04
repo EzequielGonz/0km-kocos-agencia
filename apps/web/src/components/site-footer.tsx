@@ -16,7 +16,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div className="footer-about">
-          <a href="/#inicio" className="brand"><img src={logo} width="303" height="408" alt="" loading="lazy" /><span>AGENCIA <strong>KOCOS</strong></span></a>
+          <a href="/#inicio" className="brand"><img src={logo} width="303" height="408" alt="" loading="lazy" /><span>AUTOMOTORES <strong>KOCOS</strong></span></a>
           <p>Agencia multimarca de autos 0 km en CABA y el AMBA. Contado, crédito prendario, plan de ahorro y tu usado como parte de pago.</p>
           <WhatsappButton className="footer-cta" />
         </div>

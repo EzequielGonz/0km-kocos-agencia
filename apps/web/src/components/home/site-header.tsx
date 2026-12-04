@@ -77,9 +77,9 @@ export function SiteHeader() {
     <>
     <header className={clases}>
       <div className="cabecera-barra">
-        <a className="cabecera-marca" href="/#inicio" onClick={cerrar} aria-label="Agencia Kocos, ir al inicio">
+        <a className="cabecera-marca" href="/#inicio" onClick={cerrar} aria-label="Automotores Kocos, ir al inicio">
           <img src={logo} alt="" width="303" height="408" />
-          <span className="cabecera-nombre">Agencia Kocos<small>Autos 0 km</small></span>
+          <span className="cabecera-nombre">Automotores Kocos<small>Autos 0 km</small></span>
         </a>
         <nav className="cabecera-nav" aria-label="Navegación principal">
           {enlaces.map(item => enlace(item))}
