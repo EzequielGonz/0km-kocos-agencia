@@ -4,13 +4,13 @@
  * Si un valor queda vacío, ese botón o dato no se muestra.
  * ========================================================================== */
 
-export const FIRM_NAME = 'Agencia Kocos';
+export const FIRM_NAME = 'Automotores Kocos';
 /** Imágenes servidas desde el propio sitio (el CDN de Hostinger dejó de responder). */
 export const LOGO_URL = '/logo-marca.png';
 /** Imagen para compartir el enlace (WhatsApp, redes): 1200 × 630. */
 export const SHARE_IMAGE_URL = '/img/og-compartir.jpg';
 
-/** Dominio definitivo con https y sin barra final. Ej: 'https://www.agenciakocos.com.ar'. */
+/** Dominio definitivo con https y sin barra final. Ej: 'https://www.autoskocos.com'. */
 export const SITE_URL = 'https://www.autoskocos.com';
 /** Logo con dominio completo, para los datos estructurados. */
 export const LOGO_ABSOLUTE_URL = `${SITE_URL}${LOGO_URL}`;

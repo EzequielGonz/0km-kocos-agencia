@@ -1,4 +1,4 @@
-# Estrategia SEO — Agencia Kocos (0km)
+# Estrategia SEO — Automotores Kocos (0km)
 
 Se sumaron **79 páginas de contenido** en tres silos, sin cambiar el diseño de la home. Todas usan la misma estética que el inicio: el header oscuro, Archivo y Plus Jakarta, el azul, las etiquetas en mayúsculas, el punto azul, el mismo formulario, la banda final y el footer. El foco es **solo AMBA, con prioridad en CABA** (La Plata afuera).
 
