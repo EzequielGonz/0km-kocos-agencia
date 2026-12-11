@@ -208,3 +208,8 @@ h1 em, h2 em { color: inherit; font-style: normal; }
   *, *::before, *::after { animation-iteration-count: 1 !important; }
   .pago-indicador { transition: none; }
 }
+
+/* Contraste AA (11/12): azul de los botones un tono más profundo, misma paleta */
+.boton-azul, .cabecera-wa { background: #1b6fbb; }
+.boton-azul:hover, .cabecera-wa:hover { background: #207ccf; }
+.barra-nota { color: #636d8a; }
