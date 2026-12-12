@@ -6,6 +6,7 @@ import { LeadForm } from '@/components/articulo/lead-form';
 import { PageShell } from '@/components/articulo/page-shell';
 import { getGuiasHub } from '@/content/index.server';
 import { withBrand } from '@/lib/page-meta';
+import { GUIAS_META } from '@/lib/paginas-meta';
 import { breadcrumbSchema, businessSchema } from '@/lib/schema';
 import { seo, siteOriginFrom } from '@/lib/seo';
 import { SHARE_IMAGE_URL } from '@/constants/brand';
@@ -21,8 +22,8 @@ export function loader() {
 export function meta({ matches, location }: Route.MetaArgs) {
   const origin = siteOriginFrom(matches);
   return seo({ matches, location }, {
-    title: withBrand('Guías para comprar tu 0km en CABA'),
-    description: 'Guías para comprar un auto 0km en CABA y el AMBA: modelos, financiación, plan de ahorro, patentamiento, seguro y entrega.',
+    title: withBrand(GUIAS_META.title),
+    description: GUIAS_META.description,
     path: PATH,
     image: SHARE_IMAGE_URL,
     jsonLd: [businessSchema(origin), breadcrumbSchema(origin, BREADCRUMBS)],
