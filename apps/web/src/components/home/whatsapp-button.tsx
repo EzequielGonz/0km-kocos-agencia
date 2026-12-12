@@ -1,23 +1,22 @@
 import { useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
 import { WHATSAPP_DEFAULT_MESSAGE, whatsappUrl } from '@/constants/brand';
-import { track } from '@/lib/track';
 
-type Props = { className?: string; compact?: boolean; floating?: boolean; message?: string };
+type Props = { className?: string; compact?: boolean; floating?: boolean; message?: string; /** Dónde está el botón, para el evento click_whatsapp (T-7). */ ubicacion?: string };
 
 /**
  * Botón de WhatsApp de todo el sitio. El número se configura en constants/brand.ts.
  * Mientras no haya número, abre el mismo aviso de "pronto" que tenía la home.
  * `message` permite que cada página mande un mensaje precargado propio.
  */
-export function WhatsappButton({ className = '', compact = false, floating = false, message = WHATSAPP_DEFAULT_MESSAGE }: Props) {
+export function WhatsappButton({ className = '', compact = false, floating = false, message = WHATSAPP_DEFAULT_MESSAGE, ubicacion }: Props) {
   const [open, setOpen] = useState(false);
   const link = whatsappUrl(message);
   const classes = `${floating ? 'whatsapp-float' : 'whatsapp-link'} ${className}`;
   const content = <><MessageCircle size={floating ? 23 : 18} strokeWidth={1.9} />{!floating && <span>{compact ? 'WhatsApp' : 'Consultar por WhatsApp'}</span>}</>;
 
   if (link) {
-    return <a href={link} target="_blank" rel="noopener noreferrer" className={classes} aria-label={floating ? 'Consultar por WhatsApp' : undefined} onClick={() => track('click_whatsapp', { origen: typeof window === 'undefined' ? '' : window.location.pathname })}>{content}</a>;
+    return <a href={link} target="_blank" rel="noopener noreferrer" className={classes} aria-label={floating ? 'Consultar por WhatsApp' : undefined} data-ubicacion={ubicacion ?? (floating ? 'flotante' : undefined)}>{content}</a>;
   }
 
   return <>

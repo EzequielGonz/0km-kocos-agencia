@@ -13,12 +13,13 @@ import { Faq } from '@/components/home/faq';
 import { FinalCta } from '@/components/home/final-cta';
 import { WhatsappButton } from '@/components/home/whatsapp-button';
 import { ScrollReveal } from '@/components/home/scroll-reveal';
+import { HOME_META } from '@/lib/paginas-meta';
 
 export function meta({ matches, location }: Route.MetaArgs) {
  const origin = siteOriginFrom(matches);
  return seo({ matches, location }, {
-  title: `Autos 0km en CABA: financiación y plan de ahorro | ${FIRM_NAME}`,
-  description: 'Agencia multimarca de autos 0km en CABA y el AMBA. Contado, crédito prendario, planes de ahorro y tu usado como parte de pago, con asesoramiento.',
+  title: `${HOME_META.title} | ${FIRM_NAME}`,
+  description: HOME_META.description,
   image: SHARE_IMAGE_URL,
   jsonLd: [businessSchema(origin), websiteSchema(origin)],
  });
@@ -38,7 +39,7 @@ export default function HomePage() {
         <Faq />
         <FinalCta />
       </main>
-      <WhatsappButton floating message="Hola, quiero asesoramiento para comprar un 0 km." />
+      <WhatsappButton floating message="Hola, los vi en la web y quiero asesoramiento para comprar un 0 km." />
     </>
   );
 }

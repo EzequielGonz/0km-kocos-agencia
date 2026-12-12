@@ -38,7 +38,7 @@ export function PrecioFinal() {
           <p className="barra-nota">Proporciones ilustrativas.</p>
         </div>
         <div className="seccion-acciones">
-          <a className="boton boton-noche" href={whatsappUrl('Hola, quiero el precio final con todo incluido de un 0 km.')} target="_blank" rel="noopener noreferrer">
+          <a className="boton boton-noche" data-ubicacion="precio-final" href={whatsappUrl('Hola, los vi en la web y quiero el precio final con todo incluido de un 0 km.')} target="_blank" rel="noopener noreferrer">
             <MessageCircle size={18} strokeWidth={1.9} aria-hidden="true" /> Pedir el precio final
           </a>
           <Link className="enlace-guia" to="/guias/gastos-de-patentamiento" prefetch="intent">Qué incluye el patentamiento</Link>

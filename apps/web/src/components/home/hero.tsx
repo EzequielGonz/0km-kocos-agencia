@@ -2,7 +2,6 @@ import { useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router';
 import { MessageCircle } from 'lucide-react';
 import { whatsappUrl } from '@/constants/brand';
-import { track } from '@/lib/track';
 import { Ruta3D } from './ruta-3d';
 
 // Las tres formas de pago, con el mismo criterio que las guías de financiación.
@@ -78,7 +77,7 @@ export function Hero() {
           <div className="pago-panel" id="pago-panel" role="tabpanel" aria-labelledby={`pestana-${forma.id}`} key={forma.id}>
             <ul>{forma.puntos.map(p => <li key={p}>{p}</li>)}</ul>
             <div className="pago-acciones">
-              <a className="boton boton-azul" href={whatsappUrl(forma.mensaje)} target="_blank" rel="noopener noreferrer" onClick={() => track('click_whatsapp', { origen: `portada:${forma.id}` })}>
+              <a className="boton boton-azul" href={whatsappUrl(forma.mensaje)} target="_blank" rel="noopener noreferrer" data-ubicacion="portada" data-tipo={forma.id}>
                 <MessageCircle size={18} strokeWidth={1.9} aria-hidden="true" /> Consultar por {forma.titulo.toLowerCase()}
               </a>
               <Link className="enlace-claro" to={forma.guia} prefetch="intent">Cómo funciona</Link>

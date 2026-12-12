@@ -2,7 +2,6 @@ import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import { MessageCircle } from 'lucide-react';
 import { whatsappUrl } from '@/constants/brand';
-import { track } from '@/lib/track';
 
 // Ficha del usado: lo que la persona completa solo arma el mensaje de WhatsApp.
 // No se guarda nada en el sitio.
@@ -56,7 +55,7 @@ export function Usado() {
             </label>
           </div>
           <p className="ficha-vista" aria-live="polite">{texto}</p>
-          <a className="boton boton-azul" href={whatsappUrl(texto)} target="_blank" rel="noopener noreferrer" onClick={() => track('click_whatsapp', { origen: 'usado' })}>
+          <a className="boton boton-azul" href={whatsappUrl(texto)} target="_blank" rel="noopener noreferrer" data-ubicacion="usado">
             <MessageCircle size={18} strokeWidth={1.9} aria-hidden="true" /> Enviar para tasar por WhatsApp
           </a>
         </form>

@@ -1,3 +1,5 @@
+import { mensajeWeb } from '@/lib/atribucion';
+
 /* ============================================================================
  * DATOS DE LA AGENCIA — ÚNICO LUGAR PARA COMPLETAR
  * Home, artículos, header, footer, botones y datos para Google leen de acá.
@@ -25,7 +27,13 @@ export const PHONE_E164 = '+5491140674772';
  * igual que hoy en la home.
  */
 export const WHATSAPP_NUMBER = '5491140674772';
-export const WHATSAPP_DEFAULT_MESSAGE = 'Hola, quiero asesoramiento para comprar un 0km.';
+export const WHATSAPP_DEFAULT_MESSAGE = 'Hola, los vi en la web y quiero asesoramiento para comprar un 0km.';
+/**
+ * Frase fija con la que el CRM reconoce que el mensaje viene de esta web (T-7).
+ * Ojo: en el panel del CRM el rubro Autos tiene cargada otra frase con el nombre
+ * viejo; hay que cambiarla por esta para que la atribución ande.
+ */
+export const MARCA_WEB = 'desde la web de Automotores Kocos';
 
 export const EMAIL = 'autoskocos@hotmail.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/autoskocos/';
@@ -49,7 +57,8 @@ export const INDEXNOW_KEY = 'ddfbdddbbad5725cb2c25a11e80fca4c';
 /* ======================= Derivados — no hace falta editar ======================= */
 
 export function whatsappUrl(message: string = WHATSAPP_DEFAULT_MESSAGE): string {
-  return WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}` : '';
+  // Todo mensaje lleva «los vi en la web» y la marca de la web, para que el CRM lo atribuya.
+  return WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensajeWeb(message, MARCA_WEB))}` : '';
 }
 
 export const PHONE_URL = PHONE_E164 ? `tel:${PHONE_E164}` : PHONE ? `tel:${PHONE.replace(/[^\d+]/g, '')}` : '';
