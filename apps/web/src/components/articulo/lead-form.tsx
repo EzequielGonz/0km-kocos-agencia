@@ -79,7 +79,7 @@ export function LeadForm({ tipo, unidad = '', origen, whatsappMessage }: Props) 
         </div>
         <div className="form-panel">
           <div className="form-topline"><span>{CTA.form.topline}</span><span>{FIRM_NAME.toUpperCase()} ↗</span></div>
-          <form onSubmit={submit} noValidate>
+          <form method="post" action="/consulta" onSubmit={submit} noValidate>
             <div className="form-row">{input('nombre', 'Nombre', 'Tu nombre')}{input('apellido', 'Apellido', 'Tu apellido')}</div>
             {input('telefono', 'Número de teléfono', 'Tu teléfono', 'tel')}
             {select('busqueda', '¿Qué estás buscando?', ['0KM', 'Plan de ahorro', 'Financiación', 'Todavía no estoy seguro/a'])}
@@ -95,6 +95,7 @@ export function LeadForm({ tipo, unidad = '', origen, whatsappMessage }: Props) 
             {status === 'sent' && <div className="form-notice" role="status">{CTA.form.successText}</div>}
             {status === 'error' && <div className="form-notice" role="alert">{CTA.form.errorText}</div>}
             {!leadsEnabled() && <p className="form-disclaimer"><LockKeyhole size={15} /> Este formulario estará disponible para envío próximamente.</p>}
+            <p className="form-aviso">Usamos tus datos solo para responder tu consulta. <a href="/privacidad">Política de privacidad</a>.</p>
           </form>
           <div className="form-whatsapp"><span>{CTA.form.whatsappIntro}</span><WhatsappButton message={whatsappMessage} /></div>
         </div>

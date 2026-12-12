@@ -208,3 +208,7 @@ h1 em, h2 em { color: inherit; font-style: normal; }
   *, *::before, *::after { animation-iteration-count: 1 !important; }
   .pago-indicador { transition: none; }
 }
+
+/* Aviso de privacidad debajo del botón de los formularios (T-8). */
+.form-aviso { margin: 0.9rem 0 0; font-size: 0.85rem; line-height: 1.5; opacity: 0.75; }
+.form-aviso a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
