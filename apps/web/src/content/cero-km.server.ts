@@ -166,7 +166,8 @@ function segmentoToPage(s: Segmento): Page {
     updated: D,
     path: `${K}/${s.slug}`,
     title: s.titulo,
-    description: recortar(`${s.intro.split('. ')[0]}. Compará modelos de distintas marcas y cotizá con contado, prendario, plan de ahorro o tu usado.`),
+    // Sin el punto final de la primera oración, para que no quede «..» (T-14).
+    description: recortar(`${s.intro.split('. ')[0].replace(/\.+$/, '')}. Compará modelos de distintas marcas y cotizá con contado, prendario, plan de ahorro o tu usado.`),
     label: `${s.nombre.toUpperCase()} 0KM`,
     h1: `${s.nombre} 0KM:`,
     h1Em: s.h1Em,
